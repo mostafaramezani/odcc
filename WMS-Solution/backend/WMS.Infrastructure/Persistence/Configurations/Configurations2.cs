@@ -52,6 +52,8 @@ public class UserRoleConfig : IEntityTypeConfiguration<UserRole>
     public void Configure(EntityTypeBuilder<UserRole> b)
     {
         b.ToTable("UserRoles");
+        // Matching filter so a soft-deleted User/Role consistently hides its join rows.
+        b.HasQueryFilter(x => !x.User!.IsDeleted && !x.Role!.IsDeleted);
         b.HasOne(x => x.User).WithMany(u => u.UserRoles).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         b.HasOne(x => x.Role).WithMany(r => r.UserRoles).HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
         b.HasIndex(x => new { x.UserId, x.RoleId }).IsUnique();

@@ -70,7 +70,7 @@ public class ApprovalService : IApprovalService
         req.ApproverUserId = UserId;
         req.Status = ApprovalStatus.Approved;
         req.DecidedAtUtc = DateTime.UtcNow;
-        req.Actions.Add(new ApprovalAction
+        _db.ApprovalActions.Add(new ApprovalAction
         {
             CompanyId = CompanyId, ApprovalRequestId = req.Id, ActorUserId = UserId,
             ActionType = ApprovalActionType.Approve, Comment = r.Comment
@@ -100,7 +100,7 @@ public class ApprovalService : IApprovalService
         req.ApproverUserId = UserId;
         req.Status = ApprovalStatus.Rejected;
         req.DecidedAtUtc = DateTime.UtcNow;
-        req.Actions.Add(new ApprovalAction
+        _db.ApprovalActions.Add(new ApprovalAction
         {
             CompanyId = CompanyId, ApprovalRequestId = req.Id, ActorUserId = UserId,
             ActionType = ApprovalActionType.Reject, Comment = r.Comment
